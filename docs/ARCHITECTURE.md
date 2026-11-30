@@ -2,11 +2,11 @@
 
 ## 1. Visão Geral e Princípios Arquiteturais
 
-A V2 transforma a análise exploratória originalmente concentrada em um único notebook ([projeto.ipynb](../projeto.ipynb)) em uma arquitetura **procedural, modular, auditável e reproduzível**, sem introduzir complexidade artificial (sem classes desnecessárias, sem bancos de dados externos, sem bibliotecas proibidas).
+A V2 transforma a análise exploratória originalmente concentrada em um único notebook ([projeto.ipynb](../notebooks/projeto.ipynb)) em uma arquitetura **procedural, modular, auditável e reproduzível**, sem introduzir complexidade artificial (sem classes desnecessárias, sem bancos de dados externos, sem bibliotecas proibidas).
 
 ### Princípios adotados
 1. **Separação clara de responsabilidades:** cada módulo executa uma etapa bem definida (carga, validação, limpeza, pedidos, clientes/RFM, segmentação, comercial, cancelamentos, outliers/sensibilidade, reconciliação e exportação).
-2. **Preservação integral da V1 e dos dados brutos:** `Online Retail.xlsx` e `projeto.ipynb` permanecem intactos em seus caminhos originais.
+2. **Preservação integral da V1 e dos dados brutos:** `Online Retail.xlsx` permanece na raiz e o notebook está em `notebooks/projeto.ipynb`.
 3. **Reprodutibilidade determinística:** data de referência fixa (`2011-12-10`), ordenações com chaves de desempate explícitas, política monetária em `Decimal` (`ROUND_HALF_UP`) e exportações UTF-8 com LF determinístico.
 4. **Transparência sobre conflitos e limitações:** conflitos de granularidade geram erro explícito em vez de serem ocultados por `first`; casos atípicos permanecem na base principal e são comparados em cenários de sensibilidade.
 
@@ -62,6 +62,6 @@ flowchart TD
 ## 4. Decisões Arquiteturais Relevantes
 
 1. **Procedural em vez de Orientação a Objetos pesada:** como o domínio é um pipeline analítico linear sobre DataFrames e dicionários de auditoria, funções puras e módulos pequenos tornam o fluxo muito mais fácil de depurar, testar e reconstruir manualmente.
-2. **Preservação do arquivo bruto na raiz (`Online Retail.xlsx`):** evita quebrar o caminho relativo de `projeto.ipynb` e mantém compatibilidade retroativa com a V1.
+2. **Preservação do arquivo bruto na raiz (`Online Retail.xlsx`):** mantém acessível o arquivo de `notebooks/projeto.ipynb` e mantém compatibilidade retroativa com a V1.
 3. **Dupla representação monetária (`valor_linha` float64 + `valor_linha_decimal` Decimal):** combina a ergonomia/velocidade das agregações Pandas com a exatidão contábil de `Decimal` nas reconciliações e relatórios finais, sem arredondar antecipadamente os 4 registros de `0.001` GBP.
 4. **Separação entre grandes CSVs derivados e amostras versionadas:** todos os CSVs completos são reproduzidos via `python main.py`, enquanto apenas resumos compactos, relatórios Markdown e amostras verificadas (`reports/samples/`) são versionados no Git.

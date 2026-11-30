@@ -1,6 +1,6 @@
 # Online Retail Customer Analytics V2
 
-Evolução profissional da minha análise exploratória original em notebook (`projeto.ipynb`) para uma solução modular, auditável e reproduzível de **Customer Analytics e Inteligência Comercial** em Python, Pandas, OpenPyXL e Pytest, sobre a base oficial **Online Retail** da UCI Machine Learning Repository.
+Evolução profissional da minha análise exploratória original em notebook (`notebooks/projeto.ipynb`) para uma solução modular, auditável e reproduzível de **Customer Analytics e Inteligência Comercial** em Python, Pandas, OpenPyXL e Pytest, sobre a base oficial **Online Retail** da UCI Machine Learning Repository.
 
 ---
 
@@ -18,7 +18,7 @@ Nesta V2, o objetivo é responder de forma auditável e reproduzível a nove per
 6. Quais países apresentam maior volume comercial — e onde o ticket médio alto é distorcido por amostra pequena?
 7. Quais produtos lideram receita e volume quando consolidados corretamente por código?
 8. Qual é a influência dos cancelamentos (`InvoiceNo` com prefixo `C`), ajustes contábeis (`A563185`) e pedidos atípicos (`581483` e `541431`) sobre os indicadores?
-9. Quais frentes comerciais merecem investigação futura (sem afirmar resultados comerciais comprovados ou retorno financeiro)?
+9. Quais frentes comerciais merecem investigação futura?
 
 ---
 
@@ -36,7 +36,7 @@ Nesta V2, o objetivo é responder de forma auditável e reproduzível a nove per
 | **Moeda** | Libra esterlina (`GBP` / `£`) |
 | **SHA-256 verificado** | `43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d` |
 
-O arquivo bruto `Online Retail.xlsx` e o notebook histórico `projeto.ipynb` foram preservados intactos na raiz do repositório para manter a reprodução histórica da V1. Instruções de obtenção e verificação de hash estão em [data/README.md](data/README.md).
+O arquivo bruto `Online Retail.xlsx` permanece na raiz e o notebook histórico está em `notebooks/projeto.ipynb`. Instruções de obtenção e verificação de hash estão em [data/README.md](data/README.md).
 
 ---
 
@@ -140,7 +140,7 @@ Todos os `4.338` clientes elegíveis são classificados exatamente uma vez por r
 ### Análise de Cancelamentos e Saldo Observado
 - **Notas de cancelamento (`InvoiceNo` com prefixo `C`):** `9.288` linhas brutas (`9.251` deduplicadas), `3.836` notas distintas, totalizando **`-£ 893.979,73`** deduplicados (`8,41%` das vendas positivas V2; `-£ 896.812,49` ou `8,44%` no bruto).
 - **Quantidades negativas sem prefixo `C`:** `1.336` linhas (`-206.957` unidades), **todas com `UnitPrice == 0`** (avarias/descartes/ajustes de estoque), não tratadas como devoluções comerciais.
-- **Saldo monetário observado:** `£ 10.631.048,744 + (-£ 893.979,730) =` **`£ 9.737.069,01`** (`9737069.014`). Valor estritamente descritivo — **não equivale a faturamento líquido contábil certificado**, pois a fonte não vincula notas `C` aos pedidos originais.
+- **Saldo monetário observado:** `£ 10.631.048,744 + (-£ 893.979,730) =` **`£ 9.737.069,01`** (`9737069.014`). A fonte não vincula notas `C` aos pedidos originais.
 
 ### Análise de Valores Atípicos e Sensibilidade (`relatorio_sensibilidade.md`)
 - **`581483` (`23843` — `PAPER CRAFT , LITTLE BIRDIE`):** `80.995` unidades (`£ 168.469,60`, cliente `16446`, `100%` do volume do produto), seguido 12 minutos depois pela nota `C581484` de `-80.995` unidades.
@@ -195,7 +195,7 @@ Tempo total            : 103.19 s
 ```text
 online-retail-sales-analysis/
 ├── Online Retail.xlsx              # Dataset bruto original da UCI (intacto para V1 e V2)
-├── projeto.ipynb                   # Notebook original da V1 (preservado sem alterações)
+├── notebooks/projeto.ipynb         # Notebook original da V1
 ├── main.py                         # CLI e ponto de entrada do pipeline V2
 ├── requirements.txt                # Dependências mínimas (pandas, openpyxl, pytest)
 ├── README.md                       # Visão executiva e técnica do projeto
@@ -245,10 +245,9 @@ python -m pytest -v
 python main.py
 ```
 
-### Reprodução Exata do Ambiente vs Compatibilidade Entre Versões
+### Ambiente e compatibilidade
 
-- **Reprodução exata do ambiente oficial (`requirements.txt` fixado):** `Python 3.12.7`, `pandas==3.0.6`, `openpyxl==3.1.5`, `pytest==8.4.2`. Este conjunto reproduz os `29` testes sem avisos, as `18` reconciliações e todos os `15/15` arquivos de relatório byte a byte.
-- **Compatibilidade entre versões (validada em ambiente separado):** testado com `pandas==2.2.3`, `openpyxl==3.1.5` e `pytest==9.0.2`, mantendo `100%` dos indicadores comerciais, `18/18` reconciliações e `0 FutureWarning`, com diferença esperada apenas na exibição textual de `dtypes` no `relatorio_qualidade.md` (`object`/`datetime64[ns]` no Pandas 2.2.x vs `str`/`datetime64[us]` no Pandas 3.0.x).
+Detalhes de reprodução e versões em [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 Opções úteis da CLI:
 - `python main.py --input caminho/para/Online\ Retail.xlsx --output pasta_saida`
@@ -264,14 +263,6 @@ Opções úteis da CLI:
 3. **Sem chave de vínculo para cancelamentos:** notas `C` não podem ser associadas com certeza documental aos pedidos originais.
 4. **Cobertura parcial de clientes:** `16,40%` da receita V2 (`1.427` pedidos) não possuem `CustomerID`.
 5. **Censura temporal e dezembro/2011 incompleto:** a base termina em `09/12/2011` (`2011-12` cobre apenas 9 dias), a primeira compra na base não garante ser a primeira da vida do cliente, e recorrência no período não equivale a retenção de longo prazo.
-6. **Limites naturais de precisão numérica do Excel (`.xlsx`):** células numéricas em planilhas `.xlsx` usam ponto flutuante IEEE-754 de 64 bits (53 bits de significando, ~15 dígitos decimais exatos), de modo que inteiros acima de `2**53` perdem precisão na origem se gravados como número no Excel (só preservam exatidão no Excel quando armazenados como texto). Já na ingestão de arquivos `.csv`, o projeto lê com `dtype=str` e valida via `int`/`Decimal`, preservando precisão integral acima de `2**53`. O uso de `Decimal(str(...))` elimina erros acumulados de soma, mas depende da representação recebida da planilha.
+6. **Precisão numérica:** detalhes sobre Excel e CSV estão em [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ---
-
-## 12. Minha Contribuição e Assistência de IA
-
-Eu desenvolvi originalmente a V1 deste projeto em notebook ([projeto.ipynb](projeto.ipynb)), aplicando meus conhecimentos de Python e Pandas para limpar a base, consolidar pedidos, calcular ticket médio, ranquear países, produtos e clientes e identificar inicialmente o pedido atípico de `80.995` unidades.
-
-Para evoluir o projeto para a V2, defini as restrições técnicas compatíveis com o meu nível atual, acompanhei a auditoria detalhada da V1, aprovei explicitamente a exclusão do ajuste contábil `A563185` na base principal, validei as regras transparentes de segmentação RFM e autorizei um conjunto enxuto de métodos adicionais de Pandas e biblioteca padrão (`str`, `duplicated`, `isin`, `merge`, `min`/`max`/`first`, `.dt.normalize`/`.dt.days`/`.dt.strftime`, `median`, `ROUND_HALF_UP` e `argparse`).
-
-Contei com assistência de inteligência artificial para estruturar a arquitetura modular em `src/`, implementar a bateria de 18 reconciliações matemáticas, construir a suíte de 29 testes em Pytest e redigir a documentação técnica e de aprendizagem em `docs/`. **Não apresento os recursos assistidos por IA como domínio autônomo já consolidado**; sigo estudando e praticando para reconstruir as análises com autonomia.

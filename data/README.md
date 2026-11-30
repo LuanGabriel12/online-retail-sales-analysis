@@ -13,7 +13,7 @@
 
 ## Posicionamento do Arquivo Bruto
 
-Para preservar integralmente a execução histórica do notebook original `projeto.ipynb` (V1) sem alterar seu caminho relativo (`pd.read_excel("Online Retail.xlsx")`), o arquivo bruto permanece intacto na raiz do repositório:
+O notebook `notebooks/projeto.ipynb` lê o arquivo bruto mantido na raiz do repositório:
 
 ```text
 online-retail-sales-analysis/Online Retail.xlsx
