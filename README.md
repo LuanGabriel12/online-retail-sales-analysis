@@ -266,3 +266,7 @@ Opções úteis da CLI:
 6. **Precisão numérica:** detalhes sobre Excel e CSV estão em [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md).
 
 ---
+
+## Licença do código
+
+O código-fonte original de titularidade de Luan Gabriel é disponibilizado sob a [licença MIT](LICENSE). Datasets e materiais de terceiros não estão incluídos; consulte o [escopo da licença](LICENSE-SCOPE.md).
