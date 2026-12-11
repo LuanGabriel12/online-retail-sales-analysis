@@ -1,5 +1,9 @@
 # Online Retail Customer Analytics V2
 
+**Quick overview (EN).** Customer analytics case study on UCI's historical Online Retail dataset. Python and pandas process 541,909 source rows, segment 4,338 identified customers with RFM rules and reconcile the results with 18 checks across analytical layers.
+
+[Dataset and setup](data/README.md)
+
 Evolução profissional da minha análise exploratória original em notebook (`notebooks/projeto.ipynb`) para uma solução modular, auditável e reproduzível de **Customer Analytics e Inteligência Comercial** em Python, Pandas, OpenPyXL e Pytest, sobre a base oficial **Online Retail** da UCI Machine Learning Repository.
 
 ---
